@@ -1,0 +1,33 @@
+Sequential
+  per-call  avg=0.255s  med=0.249s  p95=0.289s  count=50
+  wall time total=12.736s
+  sum of per-request times=12.736s
+
+=== CONCURRENT (single client, n awaits) ===
+
+Concurrent (1 client)
+  per-call  avg=12.271s  med=12.513s  p95=12.519s  count=50
+  wall time total=12.530s
+  sum of per-request times=613.562s
+
+=== CONCURRENT (multi-client, connection pools per worker) ===
+
+Concurrent (N clients)
+  per-call  avg=4.542s  med=5.057s  p95=5.177s  count=50
+  wall time total=12.932s
+  sum of per-request times=227.113s
+
+=== ANALYSIS ===
+Sequential wall: 12.736s
+Concurrent(1c) wall: 12.530s
+Concurrent(Nc) wall: 12.932s
+↯ Single shared client likely serialized by session/conn limits.
+✗ Server appears sequential or under-provisioned (or backend bottleneck).
+
+RAMP TEST (multi-client)
+  C=1   total=16.808s  avg=0.255s  p95=0.293s  errs=0
+  C=4   total=16.764s  avg=1.033s  p95=1.114s  errs=0
+  C=8   total=16.545s  avg=2.014s  p95=2.133s  errs=0
+  C=16  total=16.601s  avg=4.029s  p95=4.196s  errs=0
+  C=32  total=16.795s  avg=8.237s  p95=8.390s  errs=0
+  C=64  total=16.694s  avg=16.432s  p95=16.640s  errs=0

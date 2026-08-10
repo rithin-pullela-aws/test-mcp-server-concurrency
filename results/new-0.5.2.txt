@@ -1,0 +1,33 @@
+Sequential
+  per-call  avg=0.253s  med=0.248s  p95=0.293s  count=50
+  wall time total=12.628s
+  sum of per-request times=12.628s
+
+=== CONCURRENT (single client, n awaits) ===
+
+Concurrent (1 client)
+  per-call  avg=2.350s  med=2.359s  p95=2.366s  count=50
+  wall time total=2.378s
+  sum of per-request times=117.509s
+
+=== CONCURRENT (multi-client, connection pools per worker) ===
+
+Concurrent (N clients)
+  per-call  avg=1.102s  med=1.207s  p95=1.339s  count=50
+  wall time total=3.266s
+  sum of per-request times=55.104s
+
+=== ANALYSIS ===
+Sequential wall: 12.628s
+Concurrent(1c) wall: 2.378s
+Concurrent(Nc) wall: 3.266s
+✓ Single shared client appears concurrent.
+✓ Server appears to handle requests concurrently (multi-client).
+
+RAMP TEST (multi-client)
+  C=1   total=16.835s  avg=0.255s  p95=0.288s  errs=0
+  C=4   total=6.694s  avg=0.404s  p95=0.462s  errs=0
+  C=8   total=5.017s  avg=0.595s  p95=0.703s  errs=0
+  C=16  total=4.152s  avg=0.962s  p95=1.127s  errs=0
+  C=32  total=3.737s  avg=1.725s  p95=1.888s  errs=0
+  C=64  total=3.744s  avg=3.455s  p95=3.701s  errs=0
